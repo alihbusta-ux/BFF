@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>for my bestfriend Noah</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💛</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+<style>
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07070b;
+  --fg:#f2f2f5;
+  --muted:#8d8d9c;
+  --pink:#ff2e88;
+  --orange:#ff8a3d;
+  --purple:#9b5cff;
+  --cyan:#3ee6d0;
+  --line:rgba(255,255,255,.08);
+  --radius:24px;
+  --max:1180px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:'Inter',system-ui,sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--pink);color:#000}
+
+/* ============ BACKGROUND LAYERS ============ */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
+.blob{position:fixed;border-radius:50%;pointer-events:none;z-index:-2;animation:float 22s ease-in-out infinite}
+.blob.b1{width:65vw;height:65vw;top:-25vw;left:-15vw;background:radial-gradient(circle,rgba(255,46,136,.16),transparent 70%)}
+.blob.b2{width:55vw;height:55vw;bottom:-20vw;right:-12vw;background:radial-gradient(circle,rgba(155,92,255,.15),transparent 70%);animation-delay:-8s}
+.blob.b3{width:40vw;height:40vw;top:45%;left:55%;background:radial-gradient(circle,rgba(255,138,61,.10),transparent 70%);animation-delay:-14s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(3vw,-3vw) scale(1.08)}66%{transform:translate(-2vw,2vw) scale(.95)}}
+
+.grain{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ CURSOR ============ */
+.cursor,.cursor-ring{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;border-radius:50%;opacity:0}
+.cursor{width:6px;height:6px;background:#fff;mix-blend-mode:difference;transform:translate(-50%,-50%)}
+.cursor-ring{
+  width:34px;height:34px;border:1px solid rgba(255,255,255,.45);
+  transform:translate(-50%,-50%);
+  transition:width .25s var(--ease),height .25s var(--ease),border-color .25s,background .25s;
+}
+.cursor-ring.hover{width:58px;height:58px;border-color:var(--pink);background:rgba(255,46,136,.08)}
+@media (pointer:coarse){.cursor,.cursor-ring{display:none}}
+@media (pointer:fine){body,a,button{cursor:none}}
+
+/* ============ SCROLL PROGRESS ============ */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:9990;
+  background:linear-gradient(90deg,var(--pink),var(--orange),var(--purple))}
+
+/* ============ LOADER ============ */
+#loader{position:fixed;inset:0;z-index:9998;background:var(--bg);
+  display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+.loader-inner{text-align:center}
+.loader-count{
+  font-family:'Space Grotesk',sans-serif;font-size:clamp(4rem,14vw,9rem);
+  font-weight:700;line-height:1;letter-spacing:-.04em;
+  background:linear-gradient(100deg,var(--pink),var(--orange),var(--purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.loader-text{
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);margin-top:12px;
+}
+
+/* ============ LAYOUT ============ */
+main{position:relative;z-index:1}
+.section{max-width:var(--max);margin:0 auto;padding:clamp(90px,13vh,170px) clamp(20px,5vw,60px)}
+.label{
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--pink);margin-bottom:18px;display:block;
+}
+h2{
+  font-family:'Space Grotesk',sans-serif;font-weight:600;
+  font-size:clamp(2rem,5.5vw,3.8rem);line-height:1;letter-spacing:-.035em;
+  margin-bottom:16px;
+}
+.sub{color:var(--muted);max-width:52ch;font-size:clamp(.95rem,1.4vw,1.05rem)}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  max-width:var(--max);margin:0 auto;
+  padding:0 clamp(20px,5vw,60px);position:relative;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:9px;width:fit-content;
+  padding:9px 16px;border:1px solid var(--line);border-radius:999px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  opacity:0;transform:translateY(12px);transition:all .8s var(--ease) .1s;
+}
+body.ready .pill{opacity:1;transform:none}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink);
+  box-shadow:0 0 14px var(--pink);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+h1{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:clamp(3rem,11.5vw,9.5rem);line-height:.88;
+  letter-spacing:-.045em;text-transform:uppercase;
+  margin:28px 0;overflow-wrap:break-word;
+}
+.line{display:block;overflow:hidden;padding-bottom:.06em}
+.line > span{
+  display:block;transform:translateY(112%);
+  transition:transform 1s var(--ease);
+  transition-delay:calc(var(--i) * .09s + .25s);
+}
+body.ready .line > span{transform:translateY(0)}
+.grad{
+  background:linear-gradient(100deg,var(--pink),var(--orange),var(--purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lede{
+  color:var(--muted);font-size:clamp(1rem,1.7vw,1.2rem);max-width:46ch;
+  opacity:0;transform:translateY(16px);
+  transition:all .9s var(--ease) .75s;
+}
+body.ready .lede{opacity:1;transform:none}
+
+.scroll-hint{
+  position:absolute;bottom:38px;left:clamp(20px,5vw,60px);
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  text-decoration:none;opacity:0;transition:opacity .9s var(--ease) 1s;
+}
+body.ready .scroll-hint{opacity:1}
+.scroll-hint svg{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.scroll-hint:hover{color:var(--fg)}
+
+/* ============ MARQUEE ============ */
+.marquee{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:20px 0;overflow:hidden;white-space:nowrap;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.025),transparent);
+}
+.marquee-track{display:inline-flex;animation:scroll-x 32s linear infinite;will-change:transform}
+.marquee-track span{
+  display:inline-block;padding-right:2.5rem;
+  font-family:'Space Grotesk',sans-serif;font-weight:600;
+  font-size:clamp(1.1rem,2.8vw,1.9rem);text-transform:uppercase;
+  letter-spacing:-.02em;color:rgba(255,255,255,.22);
+}
+.marquee-track em{font-style:normal;color:var(--fg)}
+@keyframes scroll-x{to{transform:translateX(-50%)}}
+
+/* ============ BENTO ============ */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(170px,auto);
+  gap:14px;margin-top:52px}
+.card{
+  position:relative;border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;background:rgba(255,255,255,.022);
+  overflow:hidden;isolation:isolate;
+  transition:border-color .35s,transform .15s ease-out;
+  will-change:transform;
+}
+.card::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),
+    rgba(255,46,136,.16),rgba(155,92,255,.06) 40%,transparent 65%);
+}
+.card:hover::before{opacity:1}
+.card:hover{border-color:rgba(255,255,255,.18)}
+.card.a{grid-column:span 3;grid-row:span 2}
+.card.b{grid-column:span 3}
+.card.c{grid-column:span 3}
+.card.d,.card.e,.card.f{grid-column:span 2}
+.card-emoji{font-size:2rem;line-height:1;margin-bottom:18px;display:block}
+.card h3{
+  font-family:'Space Grotesk',sans-serif;font-weight:600;
+  font-size:clamp(1.15rem,2vw,1.55rem);letter-spacing:-.02em;
+  margin-bottom:10px;line-height:1.15;
+}
+.card p{color:var(--muted);font-size:.95rem;line-height:1.55}
+.card.a h3{font-size:clamp(1.6rem,3vw,2.4rem)}
+
+/* ============ STATS ============ */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--line);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;margin-top:52px;
+}
+.stat{background:var(--bg);padding:34px 20px;text-align:center}
+.stat-num{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:clamp(2rem,5vw,3.4rem);line-height:1;letter-spacing:-.04em;
+  background:linear-gradient(180deg,#fff,rgba(255,255,255,.45));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat-label{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:12px;
+}
+
+/* ============ CHAPTERS ============ */
+.chapters{margin-top:52px;border-top:1px solid var(--line)}
+.chapter{
+  display:grid;grid-template-columns:70px 1fr;gap:24px;
+  padding:32px 0;border-bottom:1px solid var(--line);
+  transition:padding-left .4s var(--ease),background .4s;
+}
+.chapter:hover{padding-left:14px;background:linear-gradient(90deg,rgba(255,46,136,.07),transparent 70%)}
+.chapter-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink);padding-top:6px}
+.chapter h3{
+  font-family:'Space Grotesk',sans-serif;font-weight:600;
+  font-size:clamp(1.2rem,2.4vw,1.7rem);letter-spacing:-.02em;margin-bottom:6px;
+}
+.chapter p{color:var(--muted);font-size:.95rem;max-width:60ch}
+
+/* ============ TERMINAL ============ */
+.terminal{
+  margin-top:52px;background:#0c0c12;
+  border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:13.5px;
+  box-shadow:0 30px 80px -40px rgba(155,92,255,.5);
+}
+.term-bar{display:flex;gap:8px;padding:15px 20px;border-bottom:1px solid var(--line)}
+.term-bar i{width:11px;height:11px;border-radius:50%;display:block;background:#2a2a35}
+.term-bar i:nth-child(1){background:#ff5f57}
+.term-bar i:nth-child(2){background:#febc2e}
+.term-bar i:nth-child(3){background:#28c840}
+.term-body{padding:24px 22px;min-height:190px;color:#c9c9d6;line-height:1.9;white-space:pre-wrap;word-break:break-word}
+.term-body .prompt{color:var(--cyan)}
+.caret{display:inline-block;width:8px;height:1.05em;background:var(--pink);
+  vertical-align:text-bottom;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ============ REMINDER ============ */
+.reminder{
+  text-align:center;border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(44px,7vw,80px) 28px;margin-top:52px;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 0%,rgba(255,46,136,.12),transparent 65%);
+}
+.reminder h2{margin-bottom:12px}
+.reminder > p{color:var(--muted);margin-bottom:32px}
+.btn{
+  font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;
+  padding:17px 36px;border:none;border-radius:999px;
+  background:linear-gradient(100deg,var(--pink),var(--orange));
+  color:#0a0a0f;position:relative;transition:transform .25s var(--ease),box-shadow .35s;
+}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 50px -12px var(--pink)}
+.btn:active{transform:translateY(-1px) scale(.99)}
+.reminder-out{
+  font-family:'Space Grotesk',sans-serif;font-size:clamp(1.05rem,2vw,1.35rem);
+  font-weight:500;margin-top:30px;min-height:1.6em;color:var(--fg);
+  opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s var(--ease);
+}
+.reminder-out.show{opacity:1;transform:none}
+
+/* ============ LETTER ============ */
+.letter{max-width:700px;margin:52px auto 0;text-align:center}
+.letter p{color:#c9c9d6;font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.75;margin-bottom:22px}
+.letter .sign{
+  font-family:'Caveat',cursive;font-size:clamp(1.8rem,4vw,2.6rem);
+  color:var(--pink);margin-top:36px;display:block;
+}
+
+/* ============ FOOTER ============ */
+.footer{
+  text-align:center;padding:60px 20px 80px;
+  border-top:1px solid var(--line);color:var(--muted);
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;
+}
+
+/* ============ CONFETTI ============ */
+.confetti{
+  position:fixed;pointer-events:none;z-index:9997;border-radius:2px;
+  animation:pop .95s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes pop{
+  to{transform:translate(var(--tx),var(--ty)) rotate(540deg);opacity:0}
+}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(30px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease);
+  transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:900px){
+  .bento{grid-template-columns:1fr}
+  .card{grid-column:1/-1 !important;grid-row:auto !important}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .chapter{grid-template-columns:52px 1fr;gap:16px;padding:26px 0}
+  h1{font-size:clamp(2.6rem,13vw,5rem)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<!-- background -->
+<canvas id="bg"></canvas>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+<div class="grain"></div>
+
+<!-- scroll progress -->
+<div class="progress" id="progress"></div>
+
+<!-- cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- loader -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-count" id="loaderCount">0</div>
+    <div class="loader-text">loading something for you</div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <span class="pill">a little something for you</span>
+    <h1>
+      <span class="line" style="--i:0"><span>Thank you</span></span>
+      <span class="line" style="--i:1"><span>for being</span></span>
+      <span class="line" style="--i:2"><span class="grad">my person.</span></span>
+    </h1>
+    <p class="lede">
+      I couldn't fit this into a text message, so I built you a whole website instead.
+      Scroll — it's all yours.
+    </p>
+    <a class="scroll-hint" href="#why">
+      <span>scroll</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </a>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Thank you <em>✦</em> for being you <em>✦</em> ride or die <em>✦</em> best friend <em>✦</em> my person <em>✦</em> </span>
+      <span>Thank you <em>✦</em> for being you <em>✦</em> ride or die <em>✦</em> best friend <em>✦</em> my person <em>✦</em> </span>
+    </div>
+  </div>
+
+  <!-- ================= WHY ================= -->
+  <section class="section" id="why">
+    <span class="label reveal">01 — the reasons</span>
+    <h2 class="reveal" style="--d:.06s">Why you're the goat</h2>
+    <p class="sub reveal" style="--d:.12s">
+      Six reasons. There are about a thousand, but I had to stop somewhere.
+    </p>
+
+    <div class="bento">
+      <article class="card a reveal">
+        <span class="card-emoji">🫂</span>
+        <h3>You show up.</h3>
+        <p>Not just for the big stuff. For the 2am texts, the boring errands, and the days I'm not fun to be around.</p>
+      </article>
+
+      <article class="card b reveal" style="--d:.06s">
+        <span class="card-emoji">😂</span>
+        <h3>You're funny as hell</h3>
+        <p>Traffic, queues, grocery runs — you make the most boring things actually entertaining.</p>
+      </article>
+
+      <article class="card c reveal" style="--d:.12s">
+        <span class="card-emoji">🎧</span>
+        <h3>You actually listen</h3>
+        <p>You remember the thing I said three weeks ago. That's rarer than you think.</p>
+      </article>
+
+      <article class="card d reveal" style="--d:.18s">
+        <span class="card-emoji">🪞</span>
+        <h3>Honest</h3>
+        <p>You tell me the truth even when I don't want to hear it.</p>
+      </article>
+
+      <article class="card e reveal" style="--d:.24s">
+        <span class="card-emoji">🎉</span>
+        <h3>You celebrate me</h3>
+        <p>Louder than I do. My wins feel bigger around you.</p>
+      </article>
+
+      <article class="card f reveal" style="--d:.3s">
+        <span class="card-emoji">😌</span>
+        <h3>No performance</h3>
+        <p>I don't have to edit myself around you. That's the whole thing.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="section" style="padding-top:0">
+    <div class="stats reveal">
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">inside jokes</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="100" data-suffix="%">0%</div>
+        <div class="stat-label">ride or die</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3AM</div>
+        <div class="stat-label">calls answered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="0" data-suffix="">0</div>
+        <div class="stat-label">regrets</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTERS ================= -->
+  <section class="section" id="chapters">
+    <span class="label reveal">02 — the lore</span>
+    <h2 class="reveal" style="--d:.06s">Chapters of us</h2>
+    <p class="sub reveal" style="--d:.12s">
+      The moments that made you my person.
+    </p>
+
+    <div class="chapters">
+      <div class="chapter reveal">
+        <div class="chapter-num">01</div>
+        <div>
+          <h3>The beginning</h3>
+          <p>Replace this with how you actually met. The first impression. The weird thing that got said.</p>
+        </div>
+      </div>
+      <div class="chapter reveal" style="--d:.05s">
+        <div class="chapter-num">02</div>
+        <div>
+          <h3>The first inside joke</h3>
+          <p>Drop it here. The one nobody else gets. It'll make them laugh instantly.</p>
+        </div>
+      </div>
+      <div class="chapter reveal" style="--d:.1s">
+        <div class="chapter-num">03</div>
+        <div>
+          <h3>The chaotic night</h3>
+          <p>That one time everything went wrong and somehow became a favourite memory.</p>
+        </div>
+      </div>
+      <div class="chapter reveal" style="--d:.15s">
+        <div class="chapter-num">04</div>
+        <div>
+          <h3>The hard part</h3>
+          <p>When you showed up without being asked. This one hits hardest — write it properly.</p>
+        </div>
+      </div>
+      <div class="chapter reveal" style="--d:.2s">
+        <div class="chapter-num">05</div>
+        <div>
+          <h3>Still here</h3>
+          <p>After all of it. Same as ever. That's the part I'm most grateful for.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TERMINAL ================= -->
+  <section class="section" style="padding-top:0">
+    <span class="label reveal">03 — receipts</span>
+    <h2 class="reveal" style="--d:.06s">Reasons.txt</h2>
+    <p class="sub reveal" style="--d:.12s">Loaded straight from the source.</p>
+
+    <div class="terminal reveal">
+      <div class="term-bar"><i></i><i></i><i></i></div>
+      <div class="term-body"><span class="prompt">$</span> cat reasons.txt
+<span id="typed"></span><span class="caret"></span></div>
+    </div>
+  </section>
+
+  <!-- ================= REMINDER ================= -->
+  <section class="section" style="padding-top:0">
+    <div class="reminder reveal">
+      <h2>Need a reminder?</h2>
+      <p>Hit the button whenever you're having a rough day.</p>
+      <button class="btn" id="remindBtn">Give me a reminder 💌</button>
+      <p class="reminder-out" id="remindOut" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ================= LETTER ================= -->
+  <section class="section" id="letter">
+    <div class="letter reveal">
+      <span class="label" style="text-align:center">04 — real talk</span>
+      <h2>Okay, one honest thing.</h2>
+      <p>
+        I'm not great at saying this out loud, so here it is in writing: you make my life
+        better. Not in a vague, nice way — in a real, specific, day-to-day way.
+      </p>
+      <p>
+        You're the first person I want to tell when something good happens, and the person
+        I actually want to hear from when something goes wrong. That's not something I take
+        for granted.
+      </p>
+      <p>
+        So thank you. For the laughs, the listening, the showing up, and for putting up with
+        me this long. I owe you a lot of snacks.
+      </p>
+      <span class="sign">— [Ali]</span>
+    </div>
+  </section>
+
+  <footer class="footer">made with 💛 for the best person I know</footer>
+
+</main>
+
+<script>
+/* ============================================================
+   LOADER
+   ============================================================ */
+const loader = document.getElementById('loader');
+const loaderCount = document.getElementById('loaderCount');
+let pct = 0;
+const loadTick = setInterval(() => {
+  pct += Math.random() * 14 + 5;
+  if (pct >= 100) {
+    pct = 100;
+    clearInterval(loadTick);
+    setTimeout(() => {
+      loader.classList.add('done');
+      document.body.classList.add('ready');
+      setTimeout(() => loader.remove(), 800);
+    }, 320);
+  }
+  loaderCount.textContent = Math.floor(pct);
+}, 95);
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+const fine = window.matchMedia('(pointer:fine)').matches;
+
+if (fine) {
+  let mx = 0, my = 0, rx = 0, ry = 0, shown = false;
+
+  window.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (!shown) {
+      shown = true;
+      cursor.style.opacity = 1;
+      ring.style.opacity = 1;
+    }
+  });
+
+  (function loop() {
+    rx += (mx - rx) * 0.16;
+    ry += (my - ry) * 0.16;
+    cursor.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
+    ring.style.transform   = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+    requestAnimationFrame(loop);
+  })();
+
+  document.querySelectorAll('a,button,.card,.chapter').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+  });
+}
+
+/* ============================================================
+   BACKGROUND PARTICLES
+   ============================================================ */
+const cvs = document.getElementById('bg');
+const ctx = cvs.getContext('2d');
+let W = innerWidth, H = innerHeight, particles = [];
+
+function initParticles() {
+  const count = W < 700 ? 26 : 68;
+  particles = Array.from({ length: count }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: (Math.random() - 0.5) * 0.22,
+    vy: (Math.random() - 0.5) * 0.22,
+    r: Math.random() * 1.5 + 0.4,
+    a: Math.random() * 0.45 + 0.12
+  }));
+}
+
+function resize() {
+  W = innerWidth; H = innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cvs.width = W * dpr;
+  cvs.height = H * dpr;
+  cvs.style.width = W + 'px';
+  cvs.style.height = H + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  initParticles();
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, W, H);
+
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if (p.x < -20) p.x = W + 20;
+    if (p.x > W + 20) p.x = -20;
+    if (p.y < -20) p.y = H + 20;
+    if (p.y > H + 20) p.y = -20;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${p.a})`;
+    ctx.fill();
+
+    for (let j = i + 1; j < particles.length; j++) {
+      const q = particles[j];
+      const dx = p.x - q.x, dy = p.y - q.y;
+      const dist = dx * dx + dy * dy;
+      if (dist < 120 * 120) {
+        const alpha = (1 - dist / 14400) * 0.09;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.strokeStyle = `rgba(155,92,255,${alpha})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawParticles);
+}
+
+if (!window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  window.addEventListener('resize', resize);
+  resize();
+  drawParticles();
+}
+
+/* ============================================================
+   SCROLL PROGRESS
+   ============================================================ */
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+}, { passive: true });
+
+/* ============================================================
+   REVEAL ON SCROLL
+   ============================================================ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ============================================================
+   CARD TILT + GLOW
+   ============================================================ */
+if (fine) {
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+
+      card.style.setProperty('--mx', x + 'px');
+      card.style.setProperty('--my', y + 'px');
+
+      const px = x / r.width - 0.5;
+      const py = y / r.height - 0.5;
+      card.style.transform =
+        `perspective(900px) rotateX(${-py * 5}deg) rotateY(${px * 5}deg)`;
+    });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+/* ============================================================
+   STAT COUNTERS
+   ============================================================ */
+document.querySelectorAll('[data-count]').forEach(el => {
+  const target = parseInt(el.dataset.count, 10);
+  const suffix = el.dataset.suffix || '';
+  let started = false;
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !started) {
+        started = true;
+        const duration = 1400;
+        const start = performance.now();
+
+        function step(now) {
+          const t = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        obs.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+
+  obs.observe(el);
+});
+
+/* ============================================================
+   TERMINAL TYPEWRITER
+   ============================================================ */
+const typedEl = document.getElementById('typed');
+const TYPE_LINES = [
+  '> you make the most boring days funny',
+  '> you never make me explain myself',
+  '> you remember the tiny stuff i forget',
+  '> you\'re the first person i text',
+  '> you\'re just... you'
+];
+
+let typedStarted = false;
+const termObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !typedStarted) {
+      typedStarted = true;
+      typeNext(0, 0, '');
+      termObs.disconnect();
+    }
+  });
+}, { threshold: 0.4 });
+
+const terminal = document.querySelector('.terminal');
+if (terminal) termObs.observe(terminal);
+
+function typeNext(lineIndex, charIndex, buffer) {
+  if (lineIndex >= TYPE_LINES.length) return;
+
+  const line = TYPE_LINES[lineIndex];
+
+  if (charIndex < line.length) {
+    buffer += line[charIndex];
+    typedEl.textContent = buffer;
+    setTimeout(() => typeNext(lineIndex, charIndex + 1, buffer), 20);
+  } else {
+    buffer += '\n';
+    typedEl.textContent = buffer;
+    setTimeout(() => typeNext(lineIndex + 1, 0, buffer), 280);
+  }
+}
+
+/* ============================================================
+   REMINDER BUTTON + CONFETTI
+   ============================================================ */
+const remindBtn = document.getElementById('remindBtn');
+const remindOut = document.getElementById('remindOut');
+
+const MESSAGES = [
+  "You're someone's favourite person. Probably mine.",
+  "If you're doubting yourself right now — don't. You're the whole package.",
+  "Remember that time everything went wrong and we laughed anyway? That's you.",
+  "You've gotten me through more than you know.",
+  "Nobody does it like you. Nobody.",
+  "You're the reason a lot of boring days were bearable.",
+  "I'd pick you again. Every single time."
+];
+
+function burst(x, y) {
+  const colors = ['#ff2e88', '#ff8a3d', '#9b5cff', '#3ee6d0', '#ffffff'];
+
+  for (let i = 0; i < 28; i++) {
+    const el = document.createElement('span');
+    el.className = 'confetti';
+
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 60 + Math.random() * 150;
+    const size = 4 + Math.random() * 7;
+
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+    el.style.setProperty('--ty', Math.sin(angle) * dist - 30 + 'px');
+
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1000);
+  }
+}
+
+remindBtn.addEventListener('click', () => {
+  const msg = MESSAGES[Math.floor(Math.random() * MESSAGES.length)];
+
+  remindOut.classList.remove('show');
+  void remindOut.offsetWidth;
+  remindOut.textContent = msg;
+  remindOut.classList.add('show');
+
+  const rect = remindBtn.getBoundingClientRect();
+  burst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+});
+</script>
+</body>
+</html>
